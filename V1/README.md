@@ -1,6 +1,6 @@
 # Quadruped V1 · Land walker
 
-[Interactive 3D model and assembly sequence](V1-viewer.html) · [Full STEP](models/Quadruped-V1.step) · [First leg and print instructions](FIRST-LEG.md) · [Bill of materials](HARDWARE.md)
+[Interactive 3D model and assembly sequence](V1-viewer.html) · [Full STEP](models/Quadruped-V1.step) · [First leg and print instructions](FIRST-LEG.md) · [Bill of materials](HARDWARE.md) · [First motion test](GAIT.md)
 
 ![V1 in neutral stance](review/overview.png)
 
