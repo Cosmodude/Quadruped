@@ -1,0 +1,36 @@
+[
+  {
+    "name": "01_Body_first_leg_and_gauge",
+    "seconds": 9818,
+    "grams": 72.66,
+    "layers": 117,
+    "height": 23.4,
+    "parts": [
+      "01-fork",
+      "02-thigh",
+      "03-shin",
+      "00-gauge",
+      "10-deck",
+      "11-battery-tray",
+      "12-guard"
+    ]
+  },
+  {
+    "name": "02_Three_remaining_legs",
+    "seconds": 5876,
+    "grams": 38.26,
+    "layers": 46,
+    "height": 9.2,
+    "parts": [
+      "01-fork",
+      "02-thigh",
+      "03-shin",
+      "01-fork-mirror",
+      "02-thigh-mirror",
+      "03-shin",
+      "01-fork-mirror",
+      "02-thigh-mirror",
+      "03-shin"
+    ]
+  }
+]

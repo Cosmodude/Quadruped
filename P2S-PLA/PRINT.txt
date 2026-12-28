@@ -1,0 +1,15 @@
+QUADRUPED V1   /   P2S PLA
+Two separate plates, 15 robot parts plus one fit gauge
+
+Print the two .gcode.3mf files in order, once each. Skip the earlier A/B/C/D alternatives. If the printer or material differs, reslice the matching Editable project in Bambu Studio.
+
+Before starting, verify the printer is a Bambu Lab P2S with a standard-flow 0.4 mm nozzle, textured PEI and Bambu PLA Basic. Use a clean plate and allow extra filament for purging and restarts. 0.20 mm layers, four walls, five top and bottom layers, 35% gyroid, no supports or brim.
+
+01   Body, front-right leg and gauge    2 h 44 min   72.66 g
+02   Remaining three legs               1 h 38 min   38.26 g
+
+Allow about 4 h 22 min of printer time plus setup, cooling, removal and fit checks. Total slicer estimate 110.92 g. Watch the first layer of each job. Remove plate 01 parts after cooling and clear the bed before plate 02.
+
+Test the case, horn, pilot diameters, tie slots and mounting screws before committing to the other legs. The front right and rear left match. The front left and rear right use mirrored thighs. The gauge stays off the robot. These are untested prototypes.
+
+Bambu Studio 02.09.02.62 returned success and no plate warnings. Its CLI flags the stock T65535 unload command. Preflight matched the machine code to the installed P2S preset, verified the unchanged G-code checksums and checked the source meshes. The model ID metadata is filled from the installed preset if omitted by the CLI.

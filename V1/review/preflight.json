@@ -1,0 +1,104 @@
+[
+  {
+    "plate": "B1-leg-FL-or-RR",
+    "sha256": "2368c88250faa876870305ae2bac0247e2fa1009ba80d71e0cb06ce2d74e8ce4",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "B2-remaining-three",
+    "sha256": "24f562631f93edb2ec030523f9b40901d0994eb8427223c6fafa6da25570b1a5",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "C2-tray-guard",
+    "sha256": "b719c75059ba25c8b1ef41b086d68f9cafa6952b3c11bac8eeaebabe7f3fc96f",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "C3-guard-only",
+    "sha256": "9441c2c6c341593ead8cc5694dc9d849774b9279c68ab4b99bebadf79c1ed004",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "C1-body",
+    "sha256": "620a8af6a86ed062e01f7fd4095efe06e595ee66372f768e30d2d9545e2d476a",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "D1-leg-deck-gauge",
+    "sha256": "b1eeac7a404b7d34e7cd89174db265f1552c5d2ef63d4c57560bf8e67f7ce306",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "D3-leg-body-gauge",
+    "sha256": "578f9c47cefbe6288b9acd9e302d34b08fa717e790e13f976439f1b4c41b3880",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "D2-leg-deck-tray-gauge",
+    "sha256": "a69a99dfdef7483849f2b6d87801a2fe2fb2b426faf38d6088183e77b9f909e9",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "D4-leg-deck",
+    "sha256": "cfa84b576694c07cccbf7ad68b623dc642b80787cc1c086dc7a1b6f322928db5",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "A1-leg-FR-plus-gauge",
+    "sha256": "65ca66ed82a432a1b6a2a657f31fd0b9425d4978a32f2b1cf038cbe6efd3e860",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "A2-leg-FR-only",
+    "sha256": "aacbd8d75dc4971f7cedae8ba6a449bc24c0fb499b069926bfb3a63c577d9321",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "S-03-shin",
+    "sha256": "3e88980003c1861fe5de1f5fab134d88fac96f8e5c6664db42873f00749fd101",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "S-02-thigh",
+    "sha256": "d79d19540166610c0ea3b51549fd76c1f7b3285304d5e54e34b52ad7f98b6d90",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "S-01-fork-mirror",
+    "sha256": "ac46147d62187c2850ac3131f97319e8cf93a6974911642477dc562865d3c242",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "S-02-thigh-mirror",
+    "sha256": "448c0d628433c7d213f786e74a7498a6b95e75fc4a0fe2bfb2f12d495214308d",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "S-00-gauge",
+    "sha256": "33d4bf48767794d8a974f1b126620eb108532fe4ca565d5372f21a686bf8d31a",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "S-01-fork",
+    "sha256": "e81c034d28b1712b6b62340d6b71642857434e59df9dcf2f11d1935e98e55814",
+    "stock_machine_code": true,
+    "source_match": true
+  }
+]

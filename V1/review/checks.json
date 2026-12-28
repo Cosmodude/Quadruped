@@ -1,0 +1,19 @@
+{
+  "standing_LWH_mm": [
+    151.9,
+    146.06,
+    125.39
+  ],
+  "motion_envelope_LWH_mm": [
+    163.05,
+    146.06,
+    128.39
+  ],
+  "minimum_moving_part_XZ_mm": [
+    7.378005973232009,
+    35.35
+  ],
+  "samples": 143,
+  "overlaps": [],
+  "reimport_solids": 151
+}

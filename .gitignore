@@ -1,0 +1,18 @@
+.venv/
+.cadenv/
+.render/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Slicer work files and duplicate distribution bundles
+/.temp/
+/*.zip
+
+# Local logistics and private notes
+.private/
+[Ss][Nn][Uu].*
+[Ss][Nn][Uu]-*
+*[Rr]eservation*
+*[Bb]ooking*
+*[Aa]vailability*

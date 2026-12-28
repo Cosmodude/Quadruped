@@ -1,0 +1,14 @@
+[
+  {
+    "plate": "02_Three_remaining_legs",
+    "sha256": "6bb2b3ed2502b3e5bc10a880f4d8945ddea51fcd1e36c24426e1ae9af78c244a",
+    "stock_machine_code": true,
+    "source_match": true
+  },
+  {
+    "plate": "01_Body_first_leg_and_gauge",
+    "sha256": "1a8555ac2ea86a89a24df3845c44d416b028a51ab36ee6fbb7e284a26975a6de",
+    "stock_machine_code": true,
+    "source_match": true
+  }
+]

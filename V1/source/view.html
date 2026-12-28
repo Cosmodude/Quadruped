@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V1 · Quadruped</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1a303e;background:#edf1f1;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 354px;max-width:2000px;margin:auto}
+#stage{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 40%,#fdfefe,#e4ecec);overflow:hidden}
+canvas{width:100%;height:100%;display:block;cursor:grab}aside{padding:28px 24px;background:#fff;overflow:auto;border-left:1px solid #dce4e6}
+small,header,footer,.tag{font:600 11px ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase}small{color:#067568}header,footer{position:absolute;left:24px;pointer-events:none}header{top:24px;display:flex;align-items:center;gap:12px}header i{width:10px;height:10px;border-radius:100%;background:#f08339}footer{bottom:23px;color:#405967;font-size:10px;letter-spacing:.5px}
+h1{font-size:32px;letter-spacing:-1.2px;margin:10px 0 6px}p{line-height:1.45;font-size:14px;color:#4b626f;margin:6px 0 16px}
+nav{display:flex;gap:5px;margin:18px 0}button{cursor:pointer;padding:11px 9px;border:0;background:#eef3f4;color:#243f51;font-size:13px;font-weight:600;border-radius:7px;flex:1}button:hover{background:#d5e4e9}button.active{color:white;background:#1c3545}#reset{position:absolute;right:17px;top:15px;background:white;border:1px solid #ccd7d9;z-index:3}
+label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;align-items:center}output{font-variant-numeric:tabular-nums;color:#097e73}
+input{accent-color:#087e73;cursor:pointer}input[type=range]{width:100%;margin:10px 0 18px}input[type=checkbox]{width:17px;height:17px}hr{height:1px;border:0;background:#dee6ea;margin:18px 0}
+section{padding:14px;background:#f3f7f8;border-radius:10px}section div{display:flex;justify-content:space-between;font-size:13px;line-height:2}strong{font-variant-numeric:tabular-nums}h3{margin:16px 0 6px}#play{width:100%;background:#00796e;color:white}
+#out{position:absolute;bottom:46px;left:24px;display:flex;gap:10px;align-items:center;color:#223944}.tag{font-size:10px;letter-spacing:.6px}#out span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:var(--c)}
+@media(max-width:760px){main{display:block}#stage{height:50dvh}aside{padding:20px}h1{font-size:24px}footer{font-size:9px;bottom:12px;left:12px}header{top:18px;left:12px;font-size:9px}#out{bottom:32px;left:12px}#reset{top:9px;right:9px}}
+</style><main><div id="stage"><header><i></i>V1 &nbsp; / &nbsp; Land prototype</header><button id="reset">Reset view</button><div id="out" class="tag"><span style="--c:#344f61">Hip</span><span style="--c:#ef7930">Thigh</span><span style="--c:#139b91">Shin</span></div><footer>Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Right-drag to pan</footer></div>
+<aside><small>Quadruped &nbsp; / &nbsp; 01</small><h1>V1 walker</h1><p>Four legs &nbsp; · &nbsp; 8 servos &nbsp; · &nbsp; 2 axes per leg</p>
+<nav><button id="whole" class="active">Robot</button><button id="leg">One leg</button><button id="build">Assembly</button></nav>
+<div id="test"><div id="toggles"><label>Remove guard <input id="open" type="checkbox"></label><label>Show cable routes <input id="routes" type="checkbox"></label><hr></div>
+<label>Hip angle <output id="hval"></output></label><input id="hip" aria-label="Hip" type="range" min="12" max="32" value="22">
+<label>Knee bend <output id="kval"></output></label><input id="knee" aria-label="Knee bend" type="range" min="32" max="56" value="44">
+<section><small id="measure">Neutral stance</small><div id="row1">Overall L × W × H<strong id="size">152 × 146 × 125 mm</strong></div><div>Hip height<strong id="height"></strong></div><div>Toe centre spacing, fore–aft<strong id="span"></strong></div><div>Knee torque at 150 g<strong id="torque"></strong></div></section>
+<p id="note"></p><button id="neutral">Return to neutral stance</button></div>
+<div id="assembly" hidden><label>Assembly sequence <output id="count"></output></label><input type="range" id="progress" aria-label="Assembly progress" min="0" max="13" step=".01" value="0"><button id="play">Play</button><h3 id="title"></h3><p id="body"></p><p>Assembly paths are sampled from CAD. Closed ties and cable routes illustrate the intended fit. Leave the battery disconnected throughout assembly.</p></div>
+<hr><small>Fit prototype</small><p id="hint">Print one front-right leg first. Check the horn, pilots and motion before printing the other three.</p></aside></main>
+<script>const D=__DATA__,F=__FRAMES__;</script><script>__JS__</script></html>

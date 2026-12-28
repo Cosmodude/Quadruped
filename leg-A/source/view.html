@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q01  /  Bench leg</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1a303e;background:#f4f6f6;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{height:100dvh;display:grid;grid-template-columns:1fr 350px;max-width:1800px;margin:auto}
+#stage{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at center,#fff,#e7eef1);overflow:hidden}
+canvas{width:100%;height:100%;display:block;cursor:grab}aside{padding:34px 28px;background:white;overflow:auto;box-shadow:-1px 0 #dce4e6}
+small,header,footer{font:600 11px ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase}small{color:#097e73}header,footer{position:absolute;left:22px;pointer-events:none}header{top:24px}footer{bottom:20px;color:#516676;letter-spacing:.5px}
+h1{font-size:32px;letter-spacing:-1px;margin:10px 0}p{line-height:1.48;font-size:14px;color:#4a5f6b;margin:8px 0 20px}
+nav{display:flex;gap:6px;margin:20px 0}button{cursor:pointer;padding:11px 12px;border:0;background:#eff3f5;color:#243f51;font:600 13px inherit;font-weight:600;border-radius:7px;flex:1}button:hover{background:#d5e4e9}button.active{color:white;background:#193749}
+label{display:flex;justify-content:space-between;font-weight:600;font-size:14px}output{font-variant-numeric:tabular-nums;color:#097e73}
+input{width:100%;margin:12px 0 22px;accent-color:#087e73}hr{height:1px;border:0;background:#dee6ea;margin:20px 0}
+section{padding:15px;background:#f3f7f8;border-radius:10px}section div{display:flex;justify-content:space-between;font-size:13px;line-height:2}strong{font-variant-numeric:tabular-nums}h3{margin:12px 0 4px}b{color:#8e4805}#play{width:100%;background:#00796e;color:white}
+@media(max-width:740px){main{display:block}#stage{height:53dvh}aside{padding:22px}h1{font-size:25px}footer{font-size:9px}header{top:14px}footer{bottom:12px}}
+</style><main><div id="stage"><header>Q01 &nbsp; / &nbsp; Rev A &nbsp; · &nbsp; fit prototype</header><footer>Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Right-drag to pan</footer></div>
+<aside><small>Quadruped &nbsp; / &nbsp; 01</small><h1>Bench leg</h1><p>Two SG90 joints &nbsp; · &nbsp; 42 + 46 mm links</p>
+<nav><button id="pose" class="active">Inspect</button><button id="build">Assembly</button><button id="reset">Reset view</button></nav>
+<div id="test"><label>Hip <output id="hval"></output></label><input id="hip" aria-label="Hip" type="range" min="12" max="32" value="22">
+<label>Knee bend <output id="kval"></output></label><input id="knee" aria-label="Knee bend" type="range" min="32" max="56" value="44">
+<label>Vertical load at toe centre <output id="massval"></output></label><input id="mass" aria-label="Load" type="range" min="0" max="300" step="5" value="150">
+<section><small>Static load estimate</small><div>Hip torque<strong id="tauh"></strong></div><div>Knee torque<strong id="tauk"></strong></div><div>Hip to toe, vertical<strong id="height"></strong></div><div>Toe offset<strong id="offset"></strong></div></section>
+<p>Angles are relative to the vertical and thigh, respectively. The estimate excludes leg weight, friction, impacts and lateral bending. The rounded tip extends another 5.4 mm below its centre.</p></div>
+<div id="assembly" hidden><label>Assembly sequence <output id="count"></output></label><input type="range" id="progress" aria-label="Assembly progress" min="0" max="8" step=".01" value="0"><button id="play">Play</button><h3 id="title"></h3><p id="body"></p><p>The ties appear closed. Wire stubs indicate the exit direction. Leave slack through the full stroke and route both leads to an external tester.</p></div>
+<hr><small>Fit check required</small><p>Start with the gauge. Check the case, horn, screw sizes and wire path before loading the leg. <b>1.8 kgf·cm is stall torque.</b></p></aside></main>
+<script>const D=__DATA__;</script><script>__JS__</script></html>
