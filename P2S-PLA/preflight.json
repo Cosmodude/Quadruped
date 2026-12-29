@@ -1,14 +1,16 @@
 [
   {
-    "plate": "02_Three_remaining_legs",
-    "sha256": "6bb2b3ed2502b3e5bc10a880f4d8945ddea51fcd1e36c24426e1ae9af78c244a",
+    "plate": "01_Body_first_leg_and_gauge",
+    "sha256": "2cdd1d0e89ae1c7bb2cbe9028d1534bbf50b8ef8f92ed957f427fe798a90711f",
     "stock_machine_code": true,
-    "source_match": true
+    "source_match": true,
+    "min_box_gap_mm": 24.05
   },
   {
-    "plate": "01_Body_first_leg_and_gauge",
-    "sha256": "1a8555ac2ea86a89a24df3845c44d416b028a51ab36ee6fbb7e284a26975a6de",
+    "plate": "02_Three_remaining_legs",
+    "sha256": "a2663b2f07c5eeea891ac669be780703bae47eef0f8127ade7f7d619e2e8fb21",
     "stock_machine_code": true,
-    "source_match": true
+    "source_match": true,
+    "min_box_gap_mm": 23.8
   }
 ]

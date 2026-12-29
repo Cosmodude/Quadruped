@@ -21,7 +21,27 @@ def go(d,args,out):
  proc=subprocess.run([str(BIN),'--outputdir',str(d),'--export-3mf',out,*args],cwd=d,capture_output=True,text=True,timeout=160)
  (d/(out+'.log')).write_text(proc.stdout+proc.stderr)
  if proc.returncode or not (d/out).exists():raise RuntimeError((proc.stdout+proc.stderr)[-1200:])
-def job(label,names):
+def spread(d,centres):
+ # Replace only XY placement and in-plane rotation, preserving mesh and Z.
+ with zipfile.ZipFile(d/'project.3mf') as src, zipfile.ZipFile(d/'placed.3mf','w') as dst:
+  ids={obj.get('id'):int(obj.find("metadata[@key='name']").get('value')[:2])-1
+       for obj in ET.fromstring(src.read('Metadata/model_settings.config')).findall('object')}
+  assert sorted(ids.values())==list(range(len(centres)))
+  def place(match):
+   x,y,turn=centres[ids[match[2]]]
+   rot='0 1 0 -1 0 0 0 0 1' if turn else '1 0 0 0 1 0 0 0 1'
+   return match[1]+f'{rot} {x} {y} '+match[3].split()[-1]
+  for item in src.infolist():
+   if item.filename.endswith(".png"):continue  # Force Studio to render the new placement.
+   data=src.read(item)
+   if item.filename=='3D/3dmodel.model':
+    xml,count=re.subn(r'(<item objectid="(\d+)"[^>]*transform=")([^"]+)',place,data.decode())
+    assert count==len(centres)
+    data=xml.encode()
+   dst.writestr(item,data)
+ go(d,['--orient','0','--arrange','0','placed.3mf'],'project.3mf')
+
+def job(label,names,centres=None,output=None):
  print(label,flush=True)
  d=P.parent/'.temp'/label;d.mkdir(exist_ok=True,parents=True)
  for k,c in settings.items():(d/(k+'.json')).write_text(json.dumps(c))
@@ -30,12 +50,13 @@ def job(label,names):
   f=f'{i+1:02d}_'+name+'.stl';files.append(f)
   shutil.copyfile(P/'prints'/(name+'.stl'),d/f)
  go(d,['--load-settings','machine.json;process.json','--load-filaments','filament.json','--orient','0','--arrange','1','--ensure-on-bed',*files],'project.3mf')
+ if centres:spread(d,centres)
  go(d,['--orient','0','--arrange','0','--slice','0','project.3mf'],'sliced.gcode.3mf')
  result=json.loads((d/'result.json').read_text());plate,=result['sliced_plates']
  print('warnings:',plate['warning_message'],flush=True)
  assert result['return_code']==0 and not plate['warning_message'] and plate['filament_change_times']==0 and len(plate['objects'])==len(files)
  sub='Leg-and-body' if label.startswith('D') else 'First-leg' if label.startswith('A') else 'Other-legs' if label.startswith('B') else 'Body' if label.startswith('C') else 'Individual'
- dest=P/'P2S-PLA'/sub;editor=dest/'Editable';editor.mkdir(exist_ok=True,parents=True)
+ dest=output or P/'P2S-PLA'/sub;editor=dest/'Editable';editor.mkdir(exist_ok=True,parents=True)
  filename=label+'_P2S_PLA'
  with zipfile.ZipFile(d/'sliced.gcode.3mf') as z,zipfile.ZipFile(dest/(filename+'.gcode.3mf'),'w') as new:
   for item in z.infolist():
@@ -58,7 +79,7 @@ def job(label,names):
   assert heights[0]==.2 and b'; FEATURE: Support' not in f and b'M140 S0' in f and b'M104 S0' in f
   a,b,c,e=json.loads(z.read('Metadata/plate_1.json'))['bbox_all']
   assert min(a,b)>2 and max(c,e)<254
-  (P/'review'/(label+'.png')).write_bytes(z.read('Metadata/plate_1.png'))
+  ((output or P/'review')/(label+'.png')).write_bytes(z.read('Metadata/plate_1.png'))
   out=dict(name=label,seconds=int(m['prediction']),grams=float(m['weight']),layers=len(heights),height=max(heights),parts=names)
   print(out,flush=True)
   (d/'verified.json').write_text(json.dumps(out))
