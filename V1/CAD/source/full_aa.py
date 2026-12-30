@@ -12,11 +12,6 @@ plans = [
     ('02_Four-legs', fr+fl+fl+fr,
      [(x,y,turn) for y in (35,97,159,221) for x,turn in [(226,0),(146,1),(49,1)]])
 ]
-settings['process'].update(brim_type='outer_only',brim_width='6',brim_object_gap='0.1',
-    initial_layer_speed=['20']*3,initial_layer_infill_speed=['25']*3,
-    outer_wall_speed=['65']*3,inner_wall_speed=['90']*3)
-settings['filament']['slow_down_layer_time']=['8']
-
 def clearance(a,b):
     return hypot(max(0,a[0]-b[2],b[0]-a[2]),max(0,a[1]-b[3],b[1]-a[3]))
 

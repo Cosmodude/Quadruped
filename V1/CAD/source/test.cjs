@@ -10,10 +10,11 @@ const path=require('path'),dir=path.resolve(__dirname,'../../Assembly'),pw=requi
  await shot('overview');await page.locator('#open').check();await page.locator('#routes').check();await shot('electronics');
  await page.locator('#leg').click();await shot('leg');
  await page.locator('#build').click();await page.waitForTimeout(350);await page.locator('#play').click();
- for(const t of [0,1.6,3.5,7.9,10.94,13]){
+ for(const t of [0,1.6,3.5,7.9,10.94,12.25,13]){
   await page.locator('#progress').evaluate((el,t)=>{el.value=t;el.dispatchEvent(new Event('input'))},t);
   await shot('assembly-'+t)
  }
+ if(await page.locator('#title').innerText()!=='Load and latch')throw Error('Missing final AA step');
  await page.locator('#whole').click();console.log('Errors',errors);
  if(errors.length||!(await page.locator('#torque').innerText()).startsWith('0.258'))throw Error('check');
  } finally{await browser.close()}

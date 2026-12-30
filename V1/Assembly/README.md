@@ -1,12 +1,12 @@
 # Quadruped V1 · Land walker
 
-[Interactive 3D model and assembly sequence](V1-viewer.html) · [Original STEP](../CAD/STEP/Quadruped-V1.step) · [First leg and print instructions](FIRST-LEG.md) · [Bill of materials](../../BOM.md) · [First motion test](GAIT.md)
+[Interactive 3D model and assembly sequence](V1-viewer.html) · [First leg and print instructions](FIRST-LEG.md) · [Bill of materials](../../BOM.md) · [First motion test](GAIT.md)
 
-**Current AA build** · [Complete STEP](../CAD/STEP/Quadruped-V1-AA-slide.step) · [Drawer animation](AA-slide/Assembly.html) · [Print plates](../Printing/)
+**AA build** · [Complete STEP](../CAD/STEP/Quadruped-V1-AA-slide.step) · [Drawer animation](AA-slide/Assembly.html) · [Print plates](../Printing/)
 
 ![V1 in neutral stance](review/overview.png)
 
-**Mechanical fit prototype.** The goal is a short, slow walk on level ground. The CAD includes all four leg assemblies, eight SG90 envelopes, the removable deck and guard, an underslung battery tray and electronics envelopes. The first milestone is to test one real leg. No waterproofing, thrusters, walking firmware or powered testing is included.
+**Mechanical fit prototype.** The goal is a short, slow walk on level ground. The CAD includes all four leg assemblies, eight SG90 envelopes, the removable deck and guard, a sliding AA cartridge and electronics envelopes. The first milestone is to test one real leg. No waterproofing, thrusters, walking firmware or powered testing is included.
 
 ## Dimensions and controls
 
@@ -29,15 +29,10 @@ Open the downloaded HTML in a WebGL browser. Drag to orbit, scroll to zoom. Use 
 
 The fork is symmetric across its centreline. Its mirror is included for consistent pairing with the handed thigh. Determine the front from the chevron on the guard. Knees bend away from the body centre. The shin and the two ties at each horn are common to all corners.
 
-## Original lithium version
+## Verification
 
-The [original assembly viewer](V1-viewer.html) shows tray 11 and the lithium pack. For this variant, install a dummy pack, pads and tray under the deck with four screws. Verify connector access and wiring clearance. See the [hardware checks](../../BOM.md) before commissioning.
+- [CAD checks](review/checks.json) found no rigid overlap in 143 sampled joint poses. The complete STEP reimported with 147 solids.
+- [Assembly checks](review/assembly.json) sampled 261 states, including driver access. The [cartridge checks](AA-slide/fit.json) cover the slide path and estimate latch clearance separately.
+- [Print checks](../Printing/AA-full/preflight.json) cover the full two-plate build. The physical fit, wiring, latch durability and loaded gait require bench tests.
 
-## Original build verification
-
-- [Geometry](review/checks.json) covers 143 angle pairs between 12° and 32° hip, 32° and 56° knee bend, sampled every 2°. No rigid overlap was detected. Moving parts stayed in their own quadrants. The STEP file re-imported with 151 solids. All nine distinct STL files passed single-volume mesh checks.
-- [Assembly](review/assembly.json) samples 261 states with reflected paths shared by diagonal legs. A straight 4.6 mm driver envelope was checked at installation. Ties appear closed. Threads, spline teeth, wire bending and electronic component details are simplified. Long cable runs exist only as explanatory curves in the viewer. No test establishes continuous clearance, servo life, balance, traction or walking performance.
-- [Slice summary](review/slicing.json) and [preflight](review/preflight.json) cover 17 alternative and individual jobs. Bambu Studio produced each slice from its editable project. See [printer notes](FIRST-LEG.md) for the stock unload diagnostic.
-
-
-For the AA conversion see the [slide checks](AA-slide/fit.json) and [full plate preflight](../Printing/AA-full/preflight.json). Rebuild instructions are in [CAD](../CAD/).
+See the [CAD build instructions](../CAD/) to regenerate the files.

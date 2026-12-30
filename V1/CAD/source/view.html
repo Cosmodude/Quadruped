@@ -14,7 +14,7 @@ section{padding:14px;background:#f3f7f8;border-radius:10px}section div{display:f
 #out{position:absolute;bottom:46px;left:24px;display:flex;gap:10px;align-items:center;color:#223944}.tag{font-size:10px;letter-spacing:.6px}#out span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:var(--c)}
 @media(max-width:760px){main{display:block}#stage{height:50dvh}aside{padding:20px}h1{font-size:24px}footer{font-size:9px;bottom:12px;left:12px}header{top:18px;left:12px;font-size:9px}#out{bottom:32px;left:12px}#reset{top:9px;right:9px}}
 </style><main><div id="stage"><header><i></i>V1 &nbsp; / &nbsp; Land prototype</header><button id="reset">Reset view</button><div id="out" class="tag"><span style="--c:#344f61">Hip</span><span style="--c:#ef7930">Thigh</span><span style="--c:#139b91">Shin</span></div><footer>Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Right-drag to pan</footer></div>
-<aside><small>Quadruped &nbsp; / &nbsp; 01</small><h1>V1 walker</h1><p>Four legs &nbsp; · &nbsp; 8 servos &nbsp; · &nbsp; 2 axes per leg</p>
+<aside><small>Quadruped &nbsp; / &nbsp; 01</small><h1>V1 · AA walker</h1><p>Four legs &nbsp; · &nbsp; 8 servos &nbsp; · &nbsp; 2 axes per leg</p>
 <nav><button id="whole" class="active">Robot</button><button id="leg">One leg</button><button id="build">Assembly</button></nav>
 <div id="test"><div id="toggles"><label>Remove guard <input id="open" type="checkbox"></label><label>Show cable routes <input id="routes" type="checkbox"></label><hr></div>
 <label>Hip angle <output id="hval"></output></label><input id="hip" aria-label="Hip" type="range" min="12" max="32" value="22">
@@ -22,5 +22,5 @@ section{padding:14px;background:#f3f7f8;border-radius:10px}section div{display:f
 <section><small id="measure">Neutral stance</small><div id="row1">Overall L × W × H<strong id="size">152 × 146 × 125 mm</strong></div><div>Hip height<strong id="height"></strong></div><div>Toe centre spacing, fore–aft<strong id="span"></strong></div><div>Knee torque at 150 g<strong id="torque"></strong></div></section>
 <p id="note"></p><button id="neutral">Return to neutral stance</button></div>
 <div id="assembly" hidden><label>Assembly sequence <output id="count"></output></label><input type="range" id="progress" aria-label="Assembly progress" min="0" max="13" step=".01" value="0"><button id="play">Play</button><h3 id="title"></h3><p id="body"></p><p>Assembly paths are sampled from CAD. Closed ties and cable routes illustrate the intended fit. Leave the battery disconnected throughout assembly.</p></div>
-<hr><small>Fit prototype</small><p id="hint">Print one front-right leg first. Check the horn, pilots and motion before printing the other three.</p></aside></main>
+<hr><small>Fit prototype</small><p id="hint">Check one leg first.</p></aside></main>
 <script>const D=__DATA__,F=__FRAMES__;</script><script>__JS__</script></html>

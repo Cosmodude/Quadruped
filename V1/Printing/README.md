@@ -1,6 +1,6 @@
 # P2S · Bambu PLA Basic
 
-For a complete sliding AA robot, print each of these plates once. The optional [fit gauge](../STL/00-gauge.stl) is separate. The remaining folders contain alternatives.
+For a complete sliding AA robot, print each of these plates once. The optional [fit gauge](../STL/00-gauge.stl) is separate. The repair plate duplicates three of these parts.
 
 | Plate | Contents | Time | PLA | Preview |
 |---|---|---:|---:|---|
@@ -19,8 +19,7 @@ For a complete sliding AA robot, print each of these plates once. The optional [
 
 Bambu Studio reported no plate warnings. Its CLI logged T65535 in the stock AMS unload block. The checks matched the machine scripts to the preset and verified the source meshes, checksums and a first-layer brim on all 16 parts. Minimum gaps between first-layer bounding boxes including brims are 17.31 mm for the body and 13.83 mm for the legs. Adhesion and fit need physical testing.
 
-## Other jobs
+## Replacement parts
 
 - [AA repair](AA-repair/) prints just the rail, drawer and **one standard fork**. Use it for an existing chassis. It duplicates three parts of the full build.
-- [Original full build](Legacy/Original-full/) uses tray 11. [Alternative jobs](Legacy/Alternatives/) include individual parts, the gauge and earlier grouped plates. These older files omit the brims.
-- [Screw-on AA case](Legacy/AA-screw/) uses parts 13 and 14 and a standard fork. It requires four additional screws.
+- For one part, import its [STL](../STL/) into Bambu Studio or use the [single-part slicer](../CAD/).

@@ -46,6 +46,6 @@ print('min x,z',planes,'flags',len(flags),flush=True)
 summary=dict(standing_LWH_mm=dimensions(bb),motion_envelope_LWH_mm=dimensions(full),minimum_moving_part_XZ_mm=planes,samples=len(H)*len(K),overlaps=flags)
 (P/'Assembly/review/checks.json').write_text(json.dumps(summary,indent=2))
 assert not flags and min(planes)>0
-shape=cq.importers.importStep(str(P/'CAD/STEP/Quadruped-V1.step'))
+shape=cq.importers.importStep(str(P/'CAD/STEP/Quadruped-V1-AA-slide.step'))
 summary['reimport_solids']=len(shape.solids().vals());assert summary['reimport_solids']==len(solids)
 (P/'Assembly/review/checks.json').write_text(json.dumps(summary,indent=2));print(summary)

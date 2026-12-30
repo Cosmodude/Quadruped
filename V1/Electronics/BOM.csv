@@ -1,11 +1,11 @@
 Section,Part,Quantity,Notes,Reference
-Common printed parts,01 hip fork,2,Front right and rear left,../STL/01-fork.stl
-Common printed parts,01 mirrored hip fork,2,Front left and rear right,../STL/01-fork-mirror.stl
-Common printed parts,02 thigh,2,Front right and rear left,../STL/02-thigh.stl
-Common printed parts,02 mirrored thigh,2,Front left and rear right,../STL/02-thigh-mirror.stl
-Common printed parts,03 shin,4,One per leg,../STL/03-shin.stl
-Common printed parts,10 deck,1,Chassis,../STL/10-deck.stl
-Common printed parts,12 guard,1,Electronics cover,../STL/12-guard.stl
+Legs and chassis,01 hip fork,2,Front right and rear left,../STL/01-fork.stl
+Legs and chassis,01 mirrored hip fork,2,Front left and rear right,../STL/01-fork-mirror.stl
+Legs and chassis,02 thigh,2,Front right and rear left,../STL/02-thigh.stl
+Legs and chassis,02 mirrored thigh,2,Front left and rear right,../STL/02-thigh-mirror.stl
+Legs and chassis,03 shin,4,One per leg,../STL/03-shin.stl
+Legs and chassis,10 deck,1,Chassis,../STL/10-deck.stl
+Legs and chassis,12 guard,1,Electronics cover,../STL/12-guard.stl
 Actuators and fasteners,"SG90 positional servo, 180°",8,One hip and one knee per leg. Check the kit for horns and screws.,https://m.eduino.kr/product/detail.html?cate_no=27&display_group=1&product_no=114
 Actuators and fasteners,Double-arm servo horn,8,Match the shaft spline and nominal 32 mm length.,
 Actuators and fasteners,Servo shaft screw,8,One per horn.,
@@ -21,14 +21,8 @@ Slide-out AA cartridge,16 sliding drawer,1,Holds the removable AA holder.,../STL
 Slide-out AA cartridge,"Flat four-AA series holder, 12784583",1,Nominal 64 × 58 × 16 mm with a 5.5 × 2.1 mm barrel plug. Check the loaded holder against the 65.6 × 59.4 × 17.8 mm pocket.,https://www.devicemart.co.kr/goods/view?no=12784583
 Slide-out AA cartridge,Matched AA cells,4,Verify pack voltage and current under load before connecting electronics.,
 Slide-out AA cartridge,"Female DC jack, SZH-LC002",1,"Candidate mating connector. Verify polarity, current rating and cable clearance.",https://www.devicemart.co.kr/goods/view?no=1321144
-Original lithium tray,11 battery tray,1,Mount beneath the deck.,../STL/11-battery-tray.stl
-Original lithium tray,BETAFPV LAVA 2S 450 mAh XT30 LiHV,1,"Sizing candidate, 63 × 16 × 14 mm. Requires a compatible LiHV charger.",https://www.falconshop.co.kr/shop/goods/goods_view.php?category=019003&goodsno=100089513
-Original lithium tray,Servo regulator,1,The UB5V-5A defines the 43 × 21 × 10 mm envelope. Verify a suitable output voltage and load rating before use.,
 Bench testing and optional prototyping,Current-limited regulated servo supply,1,Test one unloaded servo first. Check voltage against the servo rating.,
 Bench testing and optional prototyping,USB data cable,1,Power and program the ESP32 during bench tests.,
 Bench testing and optional prototyping,SZH-EK366 step-down converter,1,Optional 12 V bench setup only. The specification lists a 9 V minimum input and 5.2 V output. Verify compatibility before use. Four AAs cannot drive this converter.,https://www.devicemart.co.kr/goods/view?no=1386375
 Bench testing and optional prototyping,VLT-PCB005 double-sided perfboard,1,Optional 20 × 80 mm board for a soldered breakout.,https://www.devicemart.co.kr/goods/view?no=15959405
 Bench testing and optional prototyping,"Straight male headers, 1 × 40, 2.54 mm",1 strip,Optional. Cut three eight-pin rows for a DIY breakout. Skip if using populated servo headers.,https://www.devicemart.co.kr/goods/view?no=1077100
-Earlier screw-on AA case,13 bridge,1,"Replaces rail 15. Reuse the AA holder, cells and jack.",
-Earlier screw-on AA case,14 lower tray,1,Replaces drawer 16.,
-Earlier screw-on AA case,PT M2 × 8 pan-head screw for plastic,4,Additional tray screws. 20 total for this version.,

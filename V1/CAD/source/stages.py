@@ -1,11 +1,21 @@
 """Shared stage transforms for clearance checks and timeline generation."""
 from robot import *
+from aa_slide import RAIL, SLED, PULL, RELEASE, rail
+def press(t):
+ return min(1,max(0,(t-12.5)/.1),max(0,(13-t)/.1))
+
 def shift(n,it,t):
  def ramp(a,b):return min(1,max(0,(t-a)/(b-a)))
  if 'leg' not in it:
   s=it['stage']
   if s==0:return [0]*3
   if t<s-1:return None
+  if s==13:
+   # Load the holder outside the robot. Pause to press the catch 14 mm from home.
+   x=-PULL+(PULL-14)*ramp(12.25,12.5)+14*ramp(12.6,12.85)
+   y=RELEASE*(1-ramp(12.85,12.9))
+   if n!=SLED:y+=34*(1-ramp(12,12.25))
+   return [x,y,0]
   return [u*(1-ramp(s-.95,s-.08)) for u in it['d']]
  i,j=legs[it['leg']];g=it['g'];k=it['key']
  y=-34*(1-ramp(5.04,5.88));x=z=0.
@@ -24,6 +34,7 @@ def shift(n,it,t):
  return [i*x,y,j*z]
 if __name__=='__main__':
  init()
+ guide=rail()
  def bounds(a):
   b=a.BoundingBox()
   return [(b.xmin,b.xmax),(b.ymin,b.ymax),(b.zmin,b.zmax)]
@@ -51,7 +62,10 @@ if __name__=='__main__':
    if d==(0,0,0) or (n,m,d) in seen:continue
    seen.add((n,m,d))
    if not overlap(bb[n],bb[m],d):continue
-   tested+=1;test(solids[n],solids[m].translate(d),(n,m),r/20)
+   # The flexure/raised lug clearance is checked separately by aa_slide.py.
+   def rigid(key):
+    return guide if key==RAIL and press(r/20)>0 else solids[key]
+   tested+=1;test(rigid(n),rigid(m).translate(d),(n,m),r/20)
  # Driver used at insertion, offset from the screw head by 0.02 mm.
  for n,a in solids.items():
   it=instances[n];key=it['key']

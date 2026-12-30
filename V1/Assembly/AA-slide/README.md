@@ -1,6 +1,6 @@
 # V1 · Slide-out AA cartridge
 
-Two printed parts replace tray 11. Reuse the V1 deck and its four tray screws. The ribbed release pad is offset so a finger can stay clear of the drawer catch. No tools are needed for cell changes.
+The fixed rail mounts under the deck with four PT M2 × 8 mm screws. The drawer slides out toward the rear. The ribbed release pad is offset so a finger can stay clear of the drawer catch. No tools are needed for cell changes.
 
 [Open the animation offline](Assembly.html) · [Full robot STEP](../../CAD/STEP/Quadruped-V1-AA-slide.step) · [CAD checks](fit.json)
 
@@ -24,7 +24,7 @@ Each object has a 6 mm outer brim with a 0.1 mm gap. First layer speeds are 20 m
 
 ## Install once
 
-1. Disconnect power. Fit the guard screws first. Remove the previous tray, pack and pads. Skip the earlier screw-on parts 13 and 14.
+1. Disconnect power. Fit the guard screws first.
 2. Seat part 15 against the four bosses under the deck, with the tab pointing rearward. Hand tighten four PT M2 × 8 mm pan-head screws for plastic into the 40 × 25 mm pattern. Check that the heads sit inside the recesses. CAD assumes Ø4 × 1.38 mm heads, Ø2.48 mm clearance holes and Ø1.50 mm pilots. Test the pilot size on scrap first.
 3. Try the drawer empty. Keep the ribbed grip toward you at the rear. Slide both beveled edges into the guides. Stop with about 14 mm to go. Press the offset tab toward the deck just enough for the lug to clear. Slide to the front stop, lower the drawer and release the tab. Gently pull to confirm it catches.
 4. Cycle it ten times before loading. Stop if the tab sticks, whitens, cracks, fails to return fully or needs force. Check the holder with the lead disconnected, then repeat over a padded surface with the loaded weight. Check leg swing, wire slack and balance before walking.
@@ -39,7 +39,7 @@ Each object has a 6 mm outer brim with a 0.1 mm gap. First layer speeds are 20 m
 
 The [DeviceMart 12784583 holder](https://www.devicemart.co.kr/goods/view?no=12784583) is a flat four-AA series holder with a 5.5 × 2.1 mm barrel plug. The [seller dimensions](https://www.devicemart.co.kr/goods/view_contents?no=12784583&setMode=pc&zoom=1) are 64 × 58 × 16 mm in installation order. No separate spring or latch hardware is required.
 
-Measure the actual loaded holder including spring ends and terminals against **65.6 × 59.4 × 17.8 mm** of nominal space. Allow for the slight lift needed to slide it. Verify the lead can exit without a sharp bend, rubbing or pressure on the cells. The animation uses representative cells and lead geometry. The STEP uses a holder envelope. Top electronics are placeholders. This mechanical conversion omits the lithium pack, XT30 and regulator. It does not qualify the AA supply, protection or wiring for the ESP32 or eight servos.
+Measure the actual loaded holder including spring ends and terminals against **65.6 × 59.4 × 17.8 mm** of nominal space. Allow for the slight lift needed to slide it. Verify the lead can exit without a sharp bend, rubbing or pressure on the cells. The animation uses representative cells and lead geometry. The STEP uses a holder envelope. Top electronics are placeholders. Verify power regulation, protection and wiring for the ESP32 and all eight servos separately.
 
 The CAD checks cover a 110 mm withdrawal, a 4.6 mm driver, screw access, a 15 mm finger envelope, an assumed wire path, both stops and a 0.5 mm side gap per guide. Neutral ground clearance is 53.39 mm. The smallest lateral gap to moving leg parts was 1.45 mm in 143 sampled poses. The catch overlaps by 2.1 mm. A simple beam estimate predicts 0.78 mm release clearance with 5.6 mm tab travel and 0.45 mm drawer lift. These are design values. Printing error, twist under off-centre pressure, creep, fatigue, impact and loaded retention need physical testing.
 

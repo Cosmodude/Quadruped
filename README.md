@@ -4,11 +4,11 @@ A 3D-printed ESP32 walker with two SG90 servos per leg. The current prototype us
 
 [Full AA model](V1/CAD/STEP/Quadruped-V1-AA-slide.step) · [STL files](V1/STL/) · [P2S print plates](V1/Printing/) · [Assembly](V1/Assembly/) · [Electronics](V1/Electronics/)
 
-![V1 chassis and four legs shown with the original battery tray](V1/Assembly/review/overview.png)
+![V1 walker with a sliding AA cartridge](V1/Assembly/review/overview.png)
 
 ## Bill of materials
 
-Quantities for one **sliding AA build**. [Full BOM and alternatives](BOM.md) · [Parts list (CSV)](V1/Electronics/BOM.csv)
+Quantities for one **sliding AA build**. [Full BOM](BOM.md) · [Parts list (CSV)](V1/Electronics/BOM.csv)
 
 | Part | Qty | Where it goes |
 |---|---:|---|
@@ -29,11 +29,11 @@ Quantities for one **sliding AA build**. [Full BOM and alternatives](BOM.md) · 
 | Matched AA cells | 4 | Check voltage and current before powered use |
 | Current-limited servo supply | 1 | Bench testing |
 
-**16 printed parts** in total. The [AA cartridge](V1/Assembly/AA-slide/) replaces the original tray. The power system still needs load, regulation and protection tests. Keep the battery disconnected for mechanical checks.
+**16 printed parts** in total. See the [cartridge guide](V1/Assembly/AA-slide/) for tool-free battery changes. The power system still needs load, regulation and protection tests. Keep the battery disconnected for mechanical checks.
 
 ## First build
 
-1. Check one servo and horn against the [fit gauge](V1/STL/00-gauge.stl). The [bench prototype](Prototypes/leg-A/) uses a different hip mount.
+1. Check one servo and horn against the [fit gauge](V1/STL/00-gauge.stl). Use the [V1 hip fork](V1/STL/01-fork.stl) on the deck.
 2. [Print the two AA plates](V1/Printing/) once each. Assemble one [front leg](V1/Assembly/FIRST-LEG.md) before fitting the remaining servos.
 3. Check the [drawer latch](V1/Assembly/AA-slide/Assembly.html) and [test the leg under support](V1/Assembly/GAIT.md). Download HTML viewers to run them offline.
 

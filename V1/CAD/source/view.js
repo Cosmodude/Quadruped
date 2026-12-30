@@ -1,3 +1,4 @@
+import {holder} from './holder.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const $=id=>document.getElementById(id), stage=$('stage'), scene=new T.Scene(), camera=new T.OrthographicCamera(-1,1,1,-1,.1,1500);
@@ -13,7 +14,29 @@ for(const [n,a] of Object.entries(D.geo)){
  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color:a.color,roughness:.68,metalness:/ear|lock|Bolt|Deck/.test(n)?.36:.035,side:T.DoubleSide}));
  mesh.add(new T.LineSegments(new T.EdgesGeometry(g,28),new T.LineBasicMaterial({color:0x172f44,transparent:true,opacity:.36})));template[n]=mesh
 }
-for(const [n,it] of Object.entries(D.items)){let mesh=template[it.key].clone();scene.add(mesh);items[n]=mesh}
+for(const [n,it] of Object.entries(D.items)){
+ const assembly=n==='AA-holder-envelope',mesh=assembly?new T.Group():template[it.key].clone();
+ if(assembly)holder(mesh,D.geo[it.key],(parent,geo,color,x,y,z)=>{
+   const m=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:.6}));
+   m.position.set(x,y,z);parent.add(m);return m;
+ });
+ scene.add(mesh);items[n]=mesh;
+}
+const beam=new T.BufferGeometry(),spec=D.latch;
+beam.setAttribute('position',new T.Float32BufferAttribute(spec.v,3));
+beam.setIndex(spec.f);beam.computeVertexNormals();
+items['15-AA-rail'].add(new T.Mesh(beam,new T.MeshStandardMaterial({color:spec.color,side:T.DoubleSide})));
+let priorPress=0;
+function flex(press){
+ if(press===priorPress)return;
+ priorPress=press;
+ const pos=beam.attributes.position;
+ for(let i=0;i<pos.count;i++){
+  const r=Math.max(0,(spec.root-pos.getX(i))/(spec.root-spec.press));
+  pos.setY(i,spec.v[3*i+1]+press*spec.stroke*(r<1?r*r*(3-r)/2:1+1.5*(r-1)));
+ }
+ pos.needsUpdate=true;beam.computeVertexNormals();
+}
 let wires=new T.Group();scene.add(wires);
 function wire(points,col,r=.79){
  const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)),false,'centripetal');
@@ -33,20 +56,19 @@ const titles=[
  ['Secure the horns','Loop two thin ties through each pair of slots, with the heads on the outer face. Trim the tails and check that the centre screw is accessible.'],
  ['Join the thigh','Support the hip motor. Align the thigh with the nearest spline tooth and seat it straight onto the output. Install the small centre screw.'],
  ['Join the shin','Repeat at the knee. Bend the shin back toward the body centre. Set the neutral offsets in software after assembly.'],
- ['Position the four modules','Bring the forks up to the underside of the deck. Match diagonal pairs. The front knees point forward, the rear knees backward. Feed the leads inside the rails.'],
- ['Fasten the deck','Use eight M2 × 8 plastic-tapping screws from above. Test the pilot on scrap first. Stop if a bracket starts to split.'],
- ['Test the battery bay','Check a 63 × 16 × 14 mm dummy between soft pads before fitting a disconnected pack. Leave the exit leads free at the rear.'],
- ['Support the pack','Raise the tray from below. Keep the leads above the short end lip. Check side restraint and avoid pressure on the pouch.'],
- ['Attach the tray','Install four M2 × 8 plastic screws from below. The tray seats on the posts, with no clamping load on the cell.'],
- ['Fit the electronics','Place insulating pads on the deck. Mount the ESP32 with USB at the rear, then the regulator and servo distribution board. Shown as size references.'],
- ['Route the harness','Route the eight servo leads through the paired slots with free loops at the knees. The overlay shows paths only. Keep power isolated and verify each voltage separately.'],
- ['Lower the guard','Orient the chevron toward the front. Keep the antenna and wire loops clear. The four posts seat outside the electronics.'],
- ['Secure and inspect','Drive four M2 × 8 screws from below. Before powering up, lift all feet clear of the bench and check the harness through each joint range.']
+ ['Mount the legs','Match diagonal pairs under the deck. Guide the forks onto the deck with the leads inward. Seat two PT M2 × 8 screws per fork from above.'],
+ ['Fit the electronics','Use insulating pads and keep the USB port accessible at the rear. The servo board is a space reservation. Check the actual PCA9685 and mounting clearances.'],
+ ['Route the harness','Leave slack at each knee. Check all eight leads through the full joint range. Keep cables out of the drawer path.'],
+ ['Lower the guard','Point the chevron forward. Clear all wires and the antenna before seating the four posts.'],
+ ['Fasten the guard','Install four PT M2 × 8 screws from below while the underside is accessible.'],
+ ['Seat the AA rail','Place the flat face of part 15 against the four bosses with the red release tab toward the rear.'],
+ ['Secure the rail','Install four PT M2 × 8 screws from below. Keep the heads recessed. Check that the tab springs back freely.'],
+ ['Load and latch','Keep power disconnected. Load the holder into part 16, lead opposite the tab. Slide forward, press the tab for the last 14 mm and release. Pull gently to check retention.']
 ];
 let mode=0,playing=false,time=0,prior=0,turn=0,tilt=0;
 function size(){
  const w=stage.clientWidth,h=stage.clientHeight;render.setSize(w,h,false);
- let f=Math.max([223,149,338][mode],[269,124,448][mode]*h/w)/2;
+ let f=Math.max([223,149,338][mode],[269,124,460][mode]*h/w)/2;
  Object.assign(camera,{left:-f*w/h,right:f*w/h,top:f,bottom:-f});camera.updateProjectionMatrix()
 }
 function reset(){
@@ -55,7 +77,7 @@ function reset(){
 }
 function orient(t){
  let ramp=(a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
- const yaw=1.45*(ramp(.82,1.34)-ramp(2.05,2.66)),pitch=.88*(ramp(6.8,7.42)-ramp(9.67,10.25)+ramp(11.85,12.4));
+ const yaw=1.45*(ramp(.82,1.34)-ramp(2.05,2.66)),pitch=.98*ramp(8.85,9.7);
  const s=new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target));s.theta+=yaw-turn;s.phi=Math.max(.1,Math.min(3.04,s.phi+pitch-tilt));
  camera.position.copy(controls.target).add(new T.Vector3().setFromSpherical(s));turn=yaw;tilt=pitch;controls.update()
 }
@@ -66,19 +88,17 @@ function routes(h,k){
   const x=i*(D.A+D.L*Math.sin(h)-28.85*Math.cos(h)),y=-D.L*Math.cos(h)-28.85*Math.sin(h);
   for(let n=0;n<2;n++){
    const u=30+(num++-3.5)*2.54,z=j*(n?25:19);
-   let p=n?[[x,y,j*37.55],[i*3,y-2,j*35],[i*2,-23,j*27],[i*4.8,-7,z]]:[[i*7.15,0,j*19.2],[i*4.5,.1,z]];
+   let p=n?[[x,y,j*37.55],[i*23,y-2,j*34],[i*25,-18,j*23],[i*24,-5,z],[i*12,1,z]]:[[i*7.15,0,j*19.2],[i*4.5,.1,z]];
    wire(p.concat([[i*5.5,10,z],[i*5.5,17,z],[i*6.5,26,z],[u-5,33,z],[u,34,15],[u,32.1,13]]),n?0xd07029:0x865137,.71)
   }
  }
- wire([[-31,5,0],[-38,4,0],[-40.5,4,0]],0xa33b2b,1.26);
- wire([[-57.5,4,0],[-60,4,-7],[-51,8,-8],[-51,11,-8],[-52,17,-8],[-50,24,-8],[-38,25,-19],[1,21,-19],[9.5,21,-8]],0xc64932,1.12);
- wire([[52.5,21,-8],[56,22,1],[54,23,12],[46,18,13]],0xbf462a,1.0);
  wire([[-8,21,12],[-3,26,9],[8,24,9],[14,18,13]],0x194875,1.15)
 }
 function update(){
  let anim=mode===2,t=time,idx=Math.min(259,Math.floor(20*t)),f=20*t-idx;
  let h=(anim?22:+$('hip').value)*Math.PI/180,k=-(anim?44:+$('knee').value)*Math.PI/180;
  if(anim)orient(t);
+ flex(anim?F.press[idx]*(1-f)+F.press[idx+1]*f:0);
  for(const [n,o] of Object.entries(items)){
   const a=D.items[n],path=F.paths[F.ids[n]],p=path[idx],q=path[idx+1];
   o.visible=anim?!!p:mode===1?(a.leg==='FR'):!($('open').checked&&n.startsWith('guard'));
@@ -97,10 +117,10 @@ function update(){
  $('height').textContent=drop.toFixed(1)+' mm';$('span').textContent=(2*foot).toFixed(1)+' mm';
  $('torque').textContent=(.015*Math.abs(D.R*Math.sin(h+k))).toFixed(3)+' kgf·cm';
  const u=Math.min(12,Math.floor(t));$('count').textContent=(u+1)+' / 13';$('title').textContent=titles[u][0];$('body').textContent=titles[u][1];
- const show=anim?t>=10.92:mode===0&&$('routes').checked;
+ const show=anim?t>=7.93:mode===0&&$('routes').checked;
  if(show&&(!wires.visible||!anim))routes(h,k);wires.visible=show;
- $('note').textContent=mode===1?'Front right also fits rear left. Mirror the fork and thigh for the opposite diagonal. The shin is shared.':'Overall size is for neutral stance. Sliders change the height and toe spacing. Torque assumes a static vertical foot load.';
- $('hint').textContent=show?'Illustrative routes only. Verify connector space, bend radius, cable lengths and strain relief on hardware.':'Print one front-right leg first. Check the horn, pilots and motion before printing the other three.'
+ $('note').textContent=mode===1?'Front right also fits rear left. Mirror the fork and thigh for the opposite diagonal. The shin is shared.':'Dimensions exclude loose leads and the plug. Sliders change the height and toe spacing. Torque assumes a static vertical foot load.';
+ $('hint').textContent=show?'Illustrative routes only. Verify connector space, bend radius, cable lengths and strain relief on hardware.':'Check the horn, screw pilots and cable clearances on one leg before loading the robot.'
 }
 wires.visible=false;
 function play(p){playing=p;$('play').textContent=p?'Pause':time>=13?'Replay':'Play'}

@@ -3,7 +3,17 @@ import json
 import cadquery as cq
 import trimesh
 import robot as v
-from aa_case import bbox, overlap, L, W, H, MATE, SEAT, CEILING
+# Flat four-AA holder, millimetres.
+L, W, H = 64., 58., 16.
+MATE, SEAT, CEILING = -4., -6.6, -9.4
+
+def bbox(a):
+    b = a.BoundingBox()
+    return [(b.xmin,b.xmax),(b.ymin,b.ymax),(b.zmin,b.zmax)]
+
+
+def overlap(a,b):
+    return all(min(y,v)-max(x,u)>1e-5 for (x,y),(u,v) in zip(a,b))
 
 OUT = v.P/'Assembly/AA-slide'
 OUT.mkdir(exist_ok=True,parents=True)
@@ -124,10 +134,7 @@ def volume(a,b):
     return sum(s.Volume() for s in a.intersect(b).Solids())
 
 
-def main():
-    v.init()
-    original = {k:a for k,a in v.solids.items() if not k.startswith('tray')
-                and k not in ('battery','pad','topPad','xt30','becTape','regulator')}
+def components():
     guide, spring, sled = rail(), tongue(), drawer()
     fixed = guide.fuse(spring).clean()
     pack = v.pad(0,0,FLOOR,L,W,H,.5)
@@ -135,6 +142,14 @@ def main():
              'AA-holder-envelope':(pack,'#323f50',4)}
     for n,(i,j) in enumerate(v.corners,1):
         mount['deck-fastener-'+str(n)] = (v.top_screw(i*20,j*12.5,SEAT,True),'#b8c8d2',2)
+    return mount, guide, spring
+
+
+def main():
+    v.init(with_cartridge=False)
+    original = v.solids.copy()
+    mount, guide, spring = components()
+    fixed, sled, pack = (mount[key][0] for key in (RAIL, SLED, 'AA-holder-envelope'))
     exported={RAIL: save(RAIL,fixed,-90),SLED: save(SLED,sled,90)}
     print('Verified solids',exported,flush=True)
     bb={k:bbox(a) for k,a in original.items()}

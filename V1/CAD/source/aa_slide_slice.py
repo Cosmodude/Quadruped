@@ -10,10 +10,6 @@ def main():
     label = 'AA-slide-and-01-fork'
     names = ['15-AA-rail','16-AA-drawer','01-fork']
     centers = [(84,187,0),(84,69,0),(205,128,0)]
-    settings['process'].update(brim_type='outer_only', brim_width='6', brim_object_gap='0.1',
-                               initial_layer_speed=['20']*3, initial_layer_infill_speed=['25']*3,
-                               outer_wall_speed=['65']*3, inner_wall_speed=['90']*3)
-    settings['filament']['slow_down_layer_time'] = ['8']
     summary = job(label,names,centers,dest)
     path = dest/(label+'_P2S_PLA.gcode.3mf')
     with zipfile.ZipFile(path) as z:

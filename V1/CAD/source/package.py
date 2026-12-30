@@ -6,8 +6,7 @@ import re
 
 root = Path(__file__).resolve().parents[3]
 v1 = root / 'V1'
-bench = ('V1/Printing/Legacy/Alternatives/First-leg/',
-         'V1/Printing/Legacy/Alternatives/Individual/', 'V1/STL/0', 'V1/CAD/STEP/0')
+bench = ('V1/STL/0', 'V1/CAD/STEP/0')
 for name in ['Quadruped-V1', 'V1-first-leg']:
     target = root / (name + '.zip')
     files = [root / 'BOM.md'] if name == 'Quadruped-V1' else []
@@ -24,7 +23,7 @@ for name in ['Quadruped-V1', 'V1-first-leg']:
         for f in files:
             path = f.relative_to(root).as_posix()
             if name == 'V1-first-leg' and f.name == 'FIRST-LEG.md':
-                z.writestr(path, f.read_text().replace('[full plates](../Printing/)', 'full plates in the main repository'))
+                z.writestr(path, re.sub(r'\[([^\]]+)\]\(\.\./Printing/[^)]*\)', r'\1', f.read_text()))
             else:
                 z.write(f, path)
     with ZipFile(target) as z:

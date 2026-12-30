@@ -1,35 +1,15 @@
-# V1 · First leg · Front right
+# V1 · Front-right leg
 
-**Use the V1 hip fork.** The old Q01 bench plate has different mounting holes. The V1 fork attaches to the new deck with two screws. It can also be held in a soft-jaw fixture for a bench test.
+[Leg STEP](../CAD/STEP/FR-leg.step) · [Preview](review/leg.png) · [Complete print plates](../Printing/)
 
-[Front-right leg STEP](../CAD/STEP/FR-leg.step) · [Leg preview](review/leg.png) · [First-leg plates](../Printing/Legacy/Alternatives/First-leg) · [Individual slices](../Printing/Legacy/Alternatives/Individual)
+| Print one of each | Fit check |
+|---|---|
+| [01 hip fork](../STL/01-fork.stl) | Two mounting bosses face up on the bed |
+| [02 thigh](../STL/02-thigh.stl) | Horn pocket faces up |
+| [03 shin](../STL/03-shin.stl) | Horn pocket faces up |
+| [00 gauge](../STL/00-gauge.stl) | Optional servo and horn check |
 
-## Optional bench test
-
-For the four-leg AA build use the [full plates](../Printing/). These earlier single-leg jobs have no brims and duplicate parts on the full leg plate. Reslice the editable project for the current adhesion settings.
-
-| Plan | File or sequence | Bambu estimate |
-|---|---|---|
-| First print without servos | [A1 · one leg and a fit gauge](../Printing/Legacy/Alternatives/First-leg/A1-leg-FR-plus-gauge_P2S_PLA.gcode.3mf) | 50 min · 17.62 g |
-| Test with servos on hand | [S-00 · gauge](../Printing/Legacy/Alternatives/Individual/S-00-gauge_P2S_PLA.gcode.3mf), then [A2 · leg only](../Printing/Legacy/Alternatives/First-leg/A2-leg-FR-only_P2S_PLA.gcode.3mf) if it fits | 19 min + 38 min · 17.61 g |
-| Replace an individual part | Use the corresponding S file below | One part per job |
-
-A1 includes the parts in both S-00 and A2. The gauge stays off the robot. Allow extra time for setup, inspection, cooling and removal.
-
-| Part | Source mesh | Individual P2S slice | Time |
-|---|---|---|---:|
-| Hip fork | [01 STL](../STL/01-fork.stl) | [S-01](../Printing/Legacy/Alternatives/Individual/S-01-fork_P2S_PLA.gcode.3mf) | 14 min |
-| Thigh with knee mount | [02 STL](../STL/02-thigh.stl) | [S-02](../Printing/Legacy/Alternatives/Individual/S-02-thigh_P2S_PLA.gcode.3mf) | 21 min |
-| Shin with rounded tip | [03 STL](../STL/03-shin.stl) | [S-03](../Printing/Legacy/Alternatives/Individual/S-03-shin_P2S_PLA.gcode.3mf) | 18 min |
-| Optional gauge | [00 STL](../STL/00-gauge.stl) | [S-00](../Printing/Legacy/Alternatives/Individual/S-00-gauge_P2S_PLA.gcode.3mf) | 19 min |
-
-## At the printer
-
-These files target the [Bambu Lab P2S](https://blog.bambulab.com/the-icon-redefined-meet-the-p2s-a-completely-reengineered-version-of-the-ultra-productive-p1-series/) with **standard-flow 0.4 mm nozzle, textured PEI plate, Bambu PLA Basic 1.75 mm**. Check the physical printer, nozzle, sheet and spool. If any differ, open the matching .3mf in Editable and reslice with the correct profiles. Never run these machine files on a P1S, H2S, Cubicon or other printer.
-
-Use 100% scale, 0.20 mm layers, four walls, five top and bottom layers, 35% gyroid, no supports or brim. The flat face of each link goes on the bed. Keep the horn pockets up. The fork prints flat face down with two mounting bosses up. Inspect the first layer and let the plate cool before removing parts. These are fit prototypes.
-
-The local Bambu Studio 02.09.02.62 CLI logged an “Invalid T command (T65535)” diagnostic for the vendor end-of-print unload block. It also returned success and no plate warnings. The preflight verified that block against the stock P2S profile and found no other T command or filament changes. The exported plate model ID was filled from Bambu's machine definition where blank. G-code was left byte-identical to the slicer output, including its original checksum. Verify bed adhesion on the actual printer.
+Use the standard parts for front right and rear left. Mirror the fork and thigh for the opposite diagonal. The shin fits every corner. Print at 100% scale and follow the [P2S profile](../Printing/). Inspect both fork tips on the first layer and remove the brim after cooling.
 
 ## Bench assembly
 
