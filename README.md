@@ -1,8 +1,8 @@
 # Quadruped V1
 
-A 3D-printed ESP32 walker with eight SG90 servos and 15 printed parts. It measures **152 × 146 × 125 mm** in its neutral stance.
+A 3D-printed ESP32 walker with eight SG90 servos and 15 printed parts in the original build. The slide-out AA version uses 16. It measures **152 × 146 × 125 mm** in its neutral stance.
 
-[Bill of materials](V1/HARDWARE.md) · [Assembly guide](V1/README.md) · [STEP model](V1/models/Quadruped-V1.step) · [P2S print files](P2S-PLA/)
+[Bill of materials](V1/HARDWARE.md) · [Parts list (CSV)](V1/BOM.csv) · [Assembly guide](V1/README.md) · [STEP model](V1/models/Quadruped-V1.step) · [P2S print files](P2S-PLA/)
 
 ![V1 CAD model showing the four articulated legs and vented top cover](V1/review/overview.png)
 
