@@ -19,7 +19,7 @@ Open the downloaded HTML in a WebGL browser. Drag to orbit, scroll to zoom. Use 
 1. [Print the body and legs](../Printing/). Check one servo, horn and cable path with the [leg guide](FIRST-LEG.md).
 2. Mount the four leg modules under the deck using two PT M2 × 8 screws per fork from above. Point the guard chevron forward. The knees bend away from the body centre.
 3. Plan the [electronics](../Electronics/) and route the leads with slack at each knee. Install the guard and its four screws before fitting the rail. Keep power disconnected.
-4. [Mount the sliding cartridge](AA-slide/). Check the latch with the empty drawer before adding the holder. Verify the loaded clearance and retention over a padded surface.
+4. [Mount the sliding cartridge](AA-slide/). Check the latch with the empty drawer before adding the holder. [See the drawer aligned with the guides](review/assembly-12.25.png). Verify the loaded clearance and retention over a padded surface.
 5. Follow the [suspended motion test](GAIT.md) before applying weight.
 
 | Position | Fork | Thigh | Shin |
