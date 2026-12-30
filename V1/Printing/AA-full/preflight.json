@@ -1,0 +1,18 @@
+[
+  {
+    "plate": "01_AA-body",
+    "sha256": "f75cbaba6c70d54733438f98d155dc170f64478ffacc44073d85edce6dd8a650",
+    "objects_with_brim": 4,
+    "stock_machine_code": true,
+    "source_match": true,
+    "min_box_gap_mm": 17.31
+  },
+  {
+    "plate": "02_Four-legs",
+    "sha256": "e8a7f2cde750a1feb939b93106b088e17a54551966d46273c94f35c2ab26eaa6",
+    "objects_with_brim": 12,
+    "stock_machine_code": true,
+    "source_match": true,
+    "min_box_gap_mm": 13.83
+  }
+]

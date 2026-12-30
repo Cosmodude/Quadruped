@@ -1,0 +1,36 @@
+{
+  "print_mm": {
+    "15-AA-rail": [
+      108.0,
+      67.8,
+      29.6
+    ],
+    "16-AA-drawer": [
+      79.05,
+      62.2,
+      23.3
+    ]
+  },
+  "holder_mm": [
+    64.0,
+    58.0,
+    16.0
+  ],
+  "inside_mm": [
+    65.6,
+    59.4,
+    17.8
+  ],
+  "neutral_ground_mm": 53.39,
+  "sampled_poses": 143,
+  "lateral_gap_mm": 1.45,
+  "driver_diam_mm": 4.6,
+  "step_solids": 147,
+  "mount_increment_mm": 0.5,
+  "drawer_pull_mm": 110.0,
+  "per_side_mm": 0.5,
+  "lift_mm": 0.45,
+  "press_mm": 5.6,
+  "tooth_overlap_mm": 2.1,
+  "estimated_release_gap_mm": 0.78
+}

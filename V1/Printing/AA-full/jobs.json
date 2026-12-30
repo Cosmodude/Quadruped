@@ -1,0 +1,36 @@
+[
+  {
+    "name": "01_AA-body",
+    "seconds": 15134,
+    "grams": 89.28,
+    "layers": 148,
+    "height": 29.6,
+    "parts": [
+      "10-deck",
+      "12-guard",
+      "15-AA-rail",
+      "16-AA-drawer"
+    ]
+  },
+  {
+    "name": "02_Four-legs",
+    "seconds": 11063,
+    "grams": 54.21,
+    "layers": 46,
+    "height": 9.2,
+    "parts": [
+      "01-fork",
+      "02-thigh",
+      "03-shin",
+      "01-fork-mirror",
+      "02-thigh-mirror",
+      "03-shin",
+      "01-fork-mirror",
+      "02-thigh-mirror",
+      "03-shin",
+      "01-fork",
+      "02-thigh",
+      "03-shin"
+    ]
+  }
+]

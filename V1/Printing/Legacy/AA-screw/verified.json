@@ -1,0 +1,17 @@
+{
+  "name": "AA-case-and-01-fork",
+  "seconds": 5946,
+  "grams": 29.63,
+  "layers": 115,
+  "height": 23.0,
+  "parts": [
+    "13-AA-bridge",
+    "14-AA-tray",
+    "01-fork"
+  ],
+  "minimum_first_layer_box_gap_mm": 38.83,
+  "brim_width_mm": 6,
+  "brim_extrusion_checked": true,
+  "stock_machine_scripts": true,
+  "sha256": "17e26dbc93f2cea9acf309a02f22503c8cddb7598b2128b9dd1c3a9965629b9b"
+}

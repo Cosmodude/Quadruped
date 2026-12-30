@@ -1,0 +1,17 @@
+{
+  "name": "AA-slide-and-01-fork",
+  "seconds": 7528,
+  "grams": 41.97,
+  "layers": 148,
+  "height": 29.6,
+  "parts": [
+    "15-AA-rail",
+    "16-AA-drawer",
+    "01-fork"
+  ],
+  "minimum_first_layer_box_gap_mm": 37.56,
+  "brim_width_mm": 6,
+  "brim_extrusion_checked": true,
+  "stock_machine_scripts": true,
+  "sha256": "f219305a58dc0530d9ea33084ccbe35e85a411371fcea2982baed9b351299801"
+}
